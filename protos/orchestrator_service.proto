@@ -300,7 +300,7 @@ enum WorkerCapability {
     // not advertise this: every thread could wait on a turn that has no
     // thread left to run on. Workers that do not advertise this are answered
     // as soon as the result is accepted.
-    WORKER_CAPABILITY_DURABLE_ACTIVITY_COMPLETION = 4;
+    WORKER_CAPABILITY_ACTIVITY_COMPLETION_WAITS_FOR_SAVE = 4;
 }
 
 message WorkItem {
