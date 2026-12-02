@@ -167,8 +167,8 @@ message DetachedWorkflowInstanceCreatedEvent {
     // CreateDetachedWorkflowAction.version. Absent when the action set none.
     google.protobuf.StringValue version = 3;
     // appID of the app that runs the spawned workflow, which can differ from
-    // the caller's app. Copied from CreateDetachedWorkflowAction.router
-    // targetAppID. Absent when the workflow runs on the caller's app.
+    // the caller's app. Copied from the targetAppID of the enclosing
+    // WorkflowAction.router. Absent when the action sets no target app.
     optional string appID = 4;
 }
 
