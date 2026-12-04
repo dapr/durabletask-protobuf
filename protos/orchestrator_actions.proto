@@ -45,6 +45,13 @@ message CreateChildWorkflowAction {
     // attempts by grouping on retryParentInstanceInfo.instanceID when present,
     // otherwise on the created instance's own instanceId.
     optional RetryParentInstanceInfo retryParentInstanceInfo = 7;
+
+    // Names tags of the calling workflow's ExecutionStartedEvent that the
+    // child's ExecutionStartedEvent carries too, with the caller's values. A
+    // name the caller has no tag for is skipped. Without it the child starts
+    // with no tags. The runtime records the tags it copied on the resulting
+    // ChildWorkflowInstanceCreatedEvent.
+    repeated string inheritedTags = 8;
 }
 
 // CreateDetachedWorkflowAction creates a new, detached workflow instance from
