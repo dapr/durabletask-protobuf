@@ -115,6 +115,11 @@ message ChildWorkflowInstanceCreatedEvent {
     // retryParentInstanceInfo.instanceID when present, otherwise on this
     // event's own instanceId.
     optional RetryParentInstanceInfo retryParentInstanceInfo = 8;
+
+    // Tags the child workflow was started with: the calling workflow's tags
+    // that CreateChildWorkflowAction.inheritedTags named. Persisted on the
+    // event so rerun can re-issue the child with the same tags.
+    map<string, string> tags = 9;
 }
 
 message ChildWorkflowInstanceCompletedEvent {
