@@ -24,6 +24,9 @@ message ScheduleTaskAction {
 
     // History propagation scope. Absent/SCOPE_NONE = no propagation.
     optional HistoryPropagationScope historyPropagationScope = 6;
+
+    // The caller's priority for this activity. Unset inherits the workflow's.
+    optional Priority priority = 7;
 }
 
 message CreateChildWorkflowAction {
@@ -52,6 +55,9 @@ message CreateChildWorkflowAction {
     // with no tags. The runtime records the tags it copied on the resulting
     // ChildWorkflowInstanceCreatedEvent.
     repeated string inheritedTags = 8;
+
+    // The caller's priority for the child. Unset inherits the parent's.
+    optional Priority priority = 9;
 }
 
 // CreateDetachedWorkflowAction creates a new, detached workflow instance from

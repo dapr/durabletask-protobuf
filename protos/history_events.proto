@@ -58,6 +58,9 @@ message TaskScheduledEvent {
     // Persisted on the event so rerun can re-issue the task with the same
     // scope after the action has been discarded.
     optional HistoryPropagationScope historyPropagationScope = 7;
+
+    // The caller's priority for this activity. Unset inherits the workflow's.
+    optional Priority priority = 8;
 }
 
 message TaskCompletedEvent {
@@ -120,6 +123,9 @@ message ChildWorkflowInstanceCreatedEvent {
     // that CreateChildWorkflowAction.inheritedTags named. Persisted on the
     // event so rerun can re-issue the child with the same tags.
     map<string, string> tags = 9;
+
+    // The caller's priority for the child. Unset inherits the parent's.
+    optional Priority priority = 10;
 }
 
 message ChildWorkflowInstanceCompletedEvent {
