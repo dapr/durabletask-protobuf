@@ -177,6 +177,8 @@ message DetachedWorkflowInstanceCreatedEvent {
     // version of the spawned workflow, copied from
     // CreateDetachedWorkflowAction.version. Absent when the action set none.
     google.protobuf.StringValue version = 3;
+    // The caller's priority, copied from CreateDetachedWorkflowAction.priority.
+    optional Priority priority = 4;
 }
 
 // Indicates the timer was created by a createTimer call with no special origin.
