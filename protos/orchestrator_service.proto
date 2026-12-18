@@ -395,8 +395,7 @@ message ListInstanceIDsResponse {
 // ListInstancesFilter selects the workflow instances that ListInstances
 // returns. An instance matches when it matches all the fields that are set.
 // An unset or empty field matches all instances. Each time range includes
-// its "from" time and excludes its "to" time. Fields 1-3 use the same
-// numbers as PurgeInstanceFilter.
+// its "from" time and excludes its "to" time.
 //
 // The duration of an instance is its completedTimestamp minus its
 // createdTimestamp. For an instance that has not completed, it is the
