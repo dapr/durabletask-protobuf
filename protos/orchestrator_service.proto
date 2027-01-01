@@ -258,7 +258,11 @@ message PurgeInstancesResponse {
 }
 
 message GetWorkItemsRequest {
-    reserved 1, 2, 3, 10;
+    reserved 1, 3, 10;
+
+    // Maximum uncompleted activities the service may dispatch to this stream.
+    // Zero (the default) leaves activity dispatch unlimited.
+    int32 maxConcurrentActivityWorkItems = 2;
 
     // capabilities advertises the optional protocol features this worker
     // supports, so the service can opt into optimizations on a per-stream
